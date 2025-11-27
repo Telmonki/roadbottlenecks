@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riga Road Bottlenecks</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Riga Traffic Bottlenecks</h1>
+            <p class="subtitle">Top 10 congestion points by time of day</p>
+        </header>
+
+        <div class="controls">
+            <div class="time-selector">
+                <label for="time-period">Select Time Period:</label>
+                <select id="time-period">
+                    <option value="morning-rush">Morning Rush (7:00 - 9:00)</option>
+                    <option value="midday">Midday (11:00 - 13:00)</option>
+                    <option value="afternoon">Afternoon (14:00 - 16:00)</option>
+                    <option value="evening-rush">Evening Rush (17:00 - 19:00)</option>
+                    <option value="night">Night (21:00 - 6:00)</option>
+                </select>
+            </div>
+            <div class="current-time">
+                <span id="current-time-display"></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="map"></div>
+            <div class="sidebar">
+                <h2>Top 10 Bottlenecks</h2>
+                <div id="bottleneck-list"></div>
+                <div class="legend">
+                    <h3>Severity Legend</h3>
+                    <div class="legend-item">
+                        <span class="legend-color severe"></span>
+                        <span>Severe (8-10)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color high"></span>
+                        <span>High (6-7)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color moderate"></span>
+                        <span>Moderate (4-5)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color low"></span>
+                        <span>Low (1-3)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data based on typical traffic patterns in Riga, Latvia</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="bottlenecks.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
